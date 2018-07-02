@@ -1,6 +1,6 @@
 I made this list when upgrading my Ubuntu laptop in 2016. As it might be useful to anyone on Linux and looking for (mostly) free and open source alternatives to commercial programs such as Adobe Ligthroom/Illustrator/Photoshop, I post it here for reuse.
 
-Graphics and photography
+**Graphics and photography**
 
 'Display calibration and characterization' - DisplayCAL (free and open source)
 
@@ -18,11 +18,9 @@ Graphics and photography
 
 'Programming language and sketchebook built specifically for the visual arts' - Processing (free and opensource)
 
-Backup
+**Misc**
 
 'Automatic backup' CrashPlan (commercial and proprietary)
-
-Misc
 
 'Reference managers' - Mendeley (free and proprietary) or Zotero (free and open source)
 
