@@ -1,26 +1,33 @@
-           
-
-Using A Computational Server
+# Using A Computational Server
 
 If this Red Dwarf quote strikingly reminds you of your computational biology skills, keep reading ;).
 
-CAT
+**CAT**
+
   Well, speaking personally, I hardly didn't get no formal education at all.
-LISTER
+
+**LISTER**
+
   No kidding, professor...
-CAT
+
+**CAT**
+
   No, it's true, bud.  That's why, sometimes, I don't know stuff.  Like... well, practically everything.
-KRYTEN
+
+**KRYTEN**
+
   Was this because you brought yourself up, sir?
-CAT
+
+**CAT**
+
   Right.  There was no one else around, so I had to teach myself.  And seeing as I didn't know anything to begin with, lessons were long and slow; especially on Thursdays when I had double nothing.
 
-I. HOWTOs
+## I. HOWTOs
 
-How To Create A User Account?
+### How To Create A User Account?
 You most likely have an administrator who will start you an account. If you have sudo rights, you can create new users by typing: sudo adduser username. You can  add a user into sudoers list with sudo visudo command and inserting username ALL=(ALL) ALL at the end of the opened file.
 
-How To Connect To The Server?
+### How To Connect To The Server?
 Linux and Mac OS users:
 1) open terminal (Ctrl+Alt+T in Linux)
 2) type ssh username@servername
@@ -30,16 +37,16 @@ Linux and Mac OS users:
 Windows users:
 1) download, install, and use PuTTY [http://www.putty.org/]
 
-How To Change Your Temporary Password After Signing In?
+### How To Change Your Temporary Password After Signing In?
 1) type passwd your_username
 2) type your new password and confirm
 
-How To Show Running Processes And Available Resources?
+### How To Show Running Processes And Available Resources?
 1) type htop (or top)
 2) see this page to understand its output: http://www.deonsworld.co.za/2012/12/20/understanding-and-using-htop-monitor-system-resources/
 3) press Q to quit
 
-How To Copy Data Between Computers?
+### How To Copy Data Between Computers?
 Linux and Mac OS users can use SCP (Secure copy)
 
 Copying file to server:
@@ -57,7 +64,7 @@ scp -r SourceDirectory user@host:directory/
 
 Windows users can use WinSCP [http://winscp.net/eng/index.php] or any other SCP client.
 
-How To Make/Copy/Move/Rename Directories/Files, And Move Around In The File System?
+### How To Make/Copy/Move/Rename Directories/Files, And Move Around In The File System?
 Read any introduction into Linux. Software Carpentry tutorials [http://software-carpentry.org/lessons.html] are very useful.
 
 To display manual/help for a particular command:
@@ -96,7 +103,8 @@ mv
 To copy a file:
 
 cp filename newfilename
-How Do Permission And Ownership Rights Work In Linux? Can Other Users Open/Copy (Read Permission) Or Modify (Write Permission) My Data? How To Make A Script Executable?
+
+### How Do Permission And Ownership Rights Work In Linux? Can Other Users Open/Copy (Read Permission) Or Modify (Write Permission) My Data? How To Make A Script Executable?
 Read this article at http://linuxcommand.org/lts0070.php or any other article on Linux permissions. You only need to get familiar with two commands: chmod and chown.
 
 By default, other users can open/copy all your files, but not modify them. If you have some folders/files which you do not want to be accessible by other users, type:
@@ -127,10 +135,10 @@ Sometimes, programs require to be compiled from source. Compilation usually diff
 3) How to put your program into your $PATH environmental variable?
 Executable binaries (“programs”) can be run from any Linux folder given that they are present in a folder included in your PATH. This is very very useful feature. To tell which directories are in your path, type: echo $PATH | tr ':' '\n'. There is a hidden .bashrc file in your home folder. While in your home, type nano .bashrc and add a line like this: export PATH=/home/yourname/programs/programname:$PATH at the end of the .bashrc file to include your program-containing folder(s) into your path.
 
-Where To Put Binaries/Symlinks To Make Programs Available To All Users?
+### Where To Put Binaries/Symlinks To Make Programs Available To All Users?
 There are many ways how to make 3rd party programs available to all server users. To reduce redundancy of widely-used programs being installed by many users in their home directories, sudo users can compile/move binaries into e.g. the /opt/src directory and symlink binaries with the /opt/bin directory (has to be added to every user’s PATH).
 
-How To Use Screen To Keep Your Process Running After You Close Your Terminal Window?
+### How To Use Screen To Keep Your Process Running After You Close Your Terminal Window?
 1) before starting your analysis, type screen and confirm by pressing Space (or type screen -S analysisname to name your screen, then you can reattach using just its name)
 2) start your analysis
 3) press Ctrl+A+D to dettach from your screen
@@ -140,19 +148,19 @@ How To Use Screen To Keep Your Process Running After You Close Your Terminal Win
 
 There are other ways how to do the same thing (& and disown), but they are much less convenient than the screen command.
 
-Where Can I Get More Information On Computational Biology?
-    1) There are many workshops where you can get hands on experience, see http://evomics.org/.
-    2) If you're looking for books, get Practical Computing for Biologists [http://practicalcomputing.org/] or similar books from O'Reilly [http://shop.oreilly.com/category/browse-subjects/science-math/bioinformatics.do].
-    3) Search google and internet forums for your questions [http://seqanswers.com/, http://www.biostars.org/, http://stackoverflow.com/].
-    4) If you know someone experienced, bug him/her with questions and pick his/her brain.
+### Where Can I Get More Information On Computational Biology?
+1.  There are many workshops where you can get hands on experience, see http://evomics.org/.
+2.  If you're looking for books, get Practical Computing for Biologists [http://practicalcomputing.org/] or similar books from O'Reilly [http://shop.oreilly.com/category/browse-subjects/science-math/bioinformatics.do].
+3.  Search google and internet forums for your questions [http://seqanswers.com/, http://www.biostars.org/, http://stackoverflow.com/].
+4  If you know someone experienced, bug him/her with questions and pick his/her brain.
 
-Do I Really Need To Learn At Least One Programming Language For Genomics?
+### Do I Really Need To Learn At Least One Programming Language For Genomics?
 Yes, you do and practically for all biology, but try to tell this to biologists...;). And you'll probably need perhaps more than one language. I'd suggest to start with Bash (you're already using parts of it and it's pretty simple) and then move on to Python [these two books are pretty awesome: http://pythonforbiologists.com/books/index.html], but you can do the same with Perl or R and I'm pretty sure you'll meet these languages anyway during your learning curve.
 
-How Many Threads Can I Use For My Analysis (To Be Not Considered Selfish)?
+### How Many Threads Can I Use For My Analysis (To Be Not Considered Selfish)?
 Talk to other users! An unspoken rule in many labs is to use less than ⅔  of all threads. Feel free to use as many threads as needed during weekends and holidays (or if you see that nobody's using the server e.g. overnight), but always leave one or two nodes for others to use for simple tasks. If you want to use more processors, change the process priority (nice/renice commands) to be lower than your default and basically act as an transient process using resources only when available. This is what I usually do with most of my processes.
 
-How Can I Compress And Decompress Files?
+### How Can I Compress And Decompress Files?
 To tar and compress a file using tar and gzip or bzip2:
 
 tar -zcvf futurefilename.tar.gz filetocompress
@@ -172,20 +180,23 @@ To decompress a .gz or .bz2 file:
 
 gunzip filename.gz
 bunzip2 filename.bz2
-Which Blast Or Hmmer Databases Are Available And How To Add A New One For All Users?
+
+### Which Blast Or Hmmer Databases Are Available And How To Add A New One For All Users?
 Have a look (echo command) at $BLASTDB and $HMMERDB environmental variables. If they're set, it means that you can use database names (such as nr or nt) for your blast searches without specifying absolute path for these databases and blast and hmmer should be able to find the particular database files. If you want to add some large database into this folder or if you need to update some of the databases, contact your admin. Often, there is really no reason to blast against the huge and poorly annotated databases such as nr and nt, try to use RefSeq, SwissProt or other properly curated alternatives as much as possible.
 
-How Can I Get Easily Parsable Tabular Blast Output Including Species Names?
+### How Can I Get Easily Parsable Tabular Blast Output Including Species Names?
 Use user specified tabular (or XML) output with sscinames in it. Read BLAST manual for more info: http://www.ncbi.nlm.nih.gov/books/NBK1763/#CmdLineAppsManual.Quick_start. NCBI taxdb has to be in your/our $BLASTDB environmental variable.
 
 -outfmt '6 qseqid sseqid evalue bitscore sgi sacc staxids sscinames scomnames stitle'
 
-My analysis interferes with another analysis currently running (e.g. for RAM). Is there a way to pause this analysis, release its used memory and restart it when the other analysis is finished? If you are running your analysis inside a screen, you can reattach to it, pause it with Ctr+Z, and then deattach. To restart it: reattach again to the screen, restart your analysis by typing fg, and then deattach your screen. This should work and eventually release memory in most of cases. If not, some programs save checkpoints, so you can kill the job and then restart from the last saved checkpoint.
+### My analysis interferes with another analysis currently running (e.g. for RAM). Is there a way to pause this analysis, release its used memory and restart it when the other analysis is finished?
 
-I Would Like To Use A Program With Graphical User Interface (IGV, IGB, Artemis, PathwayTools, ...), Can I Use The Server For It?
+If you are running your analysis inside a screen, you can reattach to it, pause it with Ctr+Z, and then deattach. To restart it: reattach again to the screen, restart your analysis by typing fg, and then deattach your screen. This should work and eventually release memory in most of cases. If not, some programs save checkpoints, so you can kill the job and then restart from the last saved checkpoint.
+
+### I Would Like To Use A Program With Graphical User Interface (IGV, IGB, Artemis, PathwayTools, ...), Can I Use The Server For It?
 Yes, you can, but I cannot guarantee you that it will be fast enough for serious work because it can be painstakingly slow. There is no other way than try it and see if it limits you in any way. Since these programs are usually really easy to install and not memory/CPU demanding, why not just use your laptop?
 
-How Can I Install Perl Modules?
+### How Can I Install Perl Modules?
 If you have sudo rights, using CPAN is extremely easy. Simply type:
 
 sudo cpan 
@@ -201,7 +212,9 @@ echo 'export PERL5LIB=/home/yourname/my_perl_modules' >> .bashrc
 Then doublecheck that it got set by printing its content:
 
 echo $PERL5LIB
-How Can I Install R Packages And Particularly Bioconductor Modules?
+
+### How Can I Install R Packages And Particularly Bioconductor Modules?
+
 If you have sudo rights, type the commands below.
 
 To install R packages:
@@ -229,11 +242,14 @@ python --version
 python3 --version
 php --version
 sql --version
-How Can I Switch Between Java From Oracle And OpenJDK?
+
+### How Can I Switch Between Java From Oracle And OpenJDK?
 To switch between available java version [for sudoers only], type the command below.
 
 sudo update-alternatives --config java
- How To Keep My Folder From Expanding Into Many TBs Of Data?
+
+### How To Keep My Folder From Expanding Into Many TBs Of Data?
+
 Bam and sam files are usually enourmous: keep only one of them, use --no-unal in bowtie2, pipes in samtools, and other ways how to keep disk space usage low. Do not frequently copy and paste huge raw files from data folders, use their paths for programs to find them when using them for assemblies, mapping. If you trim and error-correct your files prior to assemblies, do it only once and keep the corrected files! If you do not use a file, compress it. Especially if it's a fastq or sam file. Many programs can use gzipped files directly.
 
 To get human readable info for files/directories in your current folder, type:
@@ -242,10 +258,11 @@ du -sh *
 To find all your files bigger than 10 GB in your home folder, type:
 
 find ~ -size +10G
-My Text Files (Fasta, Phylip, Nexus, ...) Work When Using My Windows (Or An Old Mac) Machine, But They Don't Work When Uploaded To The Linux Server. What's Wrong?
+
+### My Text Files (Fasta, Phylip, Nexus, ...) Work When Using My Windows (Or An Old Mac) Machine, But They Don't Work When Uploaded To The Linux Server. What's Wrong?
+
 Characters used to define line breaks in text files differ between different operating systems and most of programs cannot deal with it [http://en.wikipedia.org/wiki/Newline].
-Windows systems use a combination of a carriage return (CR) and a line feed (LF) mostly because of historic printer-compatibility reasons.
-All Unix systems use line feed (LF) only. Old Macs used to use carriage return (CR) only, but newer Macs use the same line break (\n) as in Linux. Just in case you have some old text files from Macs, mac2unix utility is also installed.
+Windows systems use a combination of a carriage return (CR) and a line feed (LF) mostly because of historic printer-compatibility reasons. All Unix systems use line feed (LF) only. Old Macs used to use carriage return (CR) only, but newer Macs use the same line break (\n) as in Linux. Just in case you have some old text files from Macs, mac2unix utility is also installed.
 
 To figure out origin of your text file, type:
 
@@ -256,15 +273,16 @@ dos2unix filename
 unix2dos filename
 mac2unix filename
 unix2mac filename
-II. MISC. TIPS AND TRICKS
-Regular expressions
+
+## II. MISC. TIPS AND TRICKS
+**Regular expressions**
 - this is in my opinion one of the most important things to learn for computing in biology
 - just google "regex cheat sheet", there are tons of tutorials and cheat sheets available
 - if you often need to extract and modify text strings in huge files (and excel is slow or runs out of memory), these expressions can do the same thing and are really snappy
 - once you manage the basic ones, you can use them in grep, sed, awk, perl, python, ... you name it
 - be careful, though, and always test them properly with toy data sets as they can get pretty funky and idiosyncratic (not only for newbies...)
 
-Keyboard shortcuts
+**Keyboard shortcuts**
 Ctrl+R -- to search in your bash history (all your previous commands)
 Ctrl+D or Ctrl+C -- to kill the process running in your terminal
 Tab -- to autocomplete commands/directories
