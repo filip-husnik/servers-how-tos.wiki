@@ -1,6 +1,6 @@
 # Using A Computational Server
 
-**If this Red Dwarf quote strikingly reminds you of your computational biology skills, keep reading ;).**
+**If this Red Dwarf quote resembles your computational biology learning curve, keep reading ;).**
 
 **CAT**
 
